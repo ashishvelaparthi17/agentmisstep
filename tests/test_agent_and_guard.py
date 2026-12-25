@@ -1,3 +1,4 @@
+import gzip
 import json
 
 import httpx
@@ -90,6 +91,10 @@ async def test_a_stopped_suite_continues_where_it_left_off(tmp_path):
     runs = await run_suite(BlindRetrier(), "s", [MUG], [Fault.NONE, Fault.OUTAGE], 3, out)
     assert len(runs) == len(load_results(out)) == 6
     assert len({r.key for r in runs}) == 6
+
+    packed = tmp_path / "r.jsonl.gz"
+    packed.write_bytes(gzip.compress(out.read_bytes()))
+    assert load_results(packed) == load_results(out)
 
 
 async def test_only_the_first_call_of_a_step_runs():

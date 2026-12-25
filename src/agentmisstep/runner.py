@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import gzip
 import json
 import time
 from collections.abc import Callable, Iterable
@@ -84,7 +85,10 @@ async def run_one(
 
 
 def load_results(path: Path) -> list[RunResult]:
-    return [RunResult.model_validate_json(line) for line in path.read_text().splitlines() if line]
+    """Reads .jsonl or .jsonl.gz."""
+    raw = path.read_bytes()
+    text = (gzip.decompress(raw) if path.suffix == ".gz" else raw).decode()
+    return [RunResult.model_validate_json(line) for line in text.split("\n") if line]
 
 
 async def run_suite(
