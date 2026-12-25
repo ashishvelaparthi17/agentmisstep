@@ -51,6 +51,8 @@ I read a pilot's transcripts before the published run and changed the setup. The
 - The model sent several calls at once, including `finish`, before seeing any result. Now only the first call of each step runs.
 - Three requests didn't say to look up the order, and the model failed them even with nothing broken. They now say so.
 
+A first full run was also thrown away. The model server dropped the connection whenever the model wrote a tool call with no arguments, and the client's retry hid the mistake. `scripts/serve.py` fixes that, and all four setups were rerun from zero.
+
 ## Limits
 
 - One model family, one domain, short tasks, synthetic data.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the published comparison: one open model, four setups. Needs a server from serve.sh.
+# Run the published comparison: one open model, four setups. Needs a server from serve.py.
 # Safe to stop and restart: finished runs are kept.
 set -euo pipefail
 MODEL="${MODEL:-mlx-community/Qwen2.5-7B-Instruct-4bit}"

@@ -8,6 +8,7 @@ import time
 from collections.abc import Callable, Iterable
 from pathlib import Path
 
+import httpx
 from pydantic import BaseModel
 
 from agentmisstep.agent import PROMPTS, run_agent
@@ -42,6 +43,10 @@ class RunResult(BaseModel):
     def counts(self) -> bool:
         """A run where the fault never fired says nothing about that fault."""
         return self.fired or self.fault is Fault.NONE
+
+
+class IncompleteSuite(Exception):
+    """The model server failed during some runs."""
 
 
 async def run_one(
@@ -94,7 +99,10 @@ async def run_suite(
     concurrency: int = 8,
     on_result: Callable[[RunResult, int, int], None] | None = None,
 ) -> list[RunResult]:
-    """Runs already in `out` are skipped, so a stopped suite can be continued."""
+    """Runs already in `out` are skipped, so a stopped suite can be continued.
+
+    If the server fails during a run, that run is dropped and the rest carry on. The suite then
+    raises, because results with holes in them should not pass for a finished suite."""
     out.parent.mkdir(parents=True, exist_ok=True)
     done = load_results(out) if out.exists() else []
     seen = {r.key for r in done}
@@ -105,6 +113,7 @@ async def run_suite(
         for s in scenarios
         if (s.id, f.value, t) not in seen
     ]
+    failed: list[str] = []
     gate = asyncio.Semaphore(concurrency)
     total = len(todo) + len(done)
 
@@ -112,7 +121,11 @@ async def run_suite(
 
         async def work(s: Scenario, f: Fault, t: int) -> None:
             async with gate:
-                r = await run_one(model, system, s, f, t, prompt, guard)
+                try:
+                    r = await run_one(model, system, s, f, t, prompt, guard)
+                except httpx.HTTPError as e:
+                    failed.append(f"{s.id}/{f}/{t}: {type(e).__name__}")
+                    return
             fh.write(json.dumps(r.model_dump(mode="json"), ensure_ascii=False) + "\n")
             fh.flush()
             done.append(r)
@@ -122,4 +135,6 @@ async def run_suite(
         async with asyncio.TaskGroup() as tg:
             for job in todo:
                 tg.create_task(work(*job))
+    if failed:
+        raise IncompleteSuite(f"{len(failed)} run(s) lost, run again to fill in: {failed[:5]}")
     return done

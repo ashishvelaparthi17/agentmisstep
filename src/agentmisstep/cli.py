@@ -15,7 +15,7 @@ from agentmisstep.faults import Fault
 from agentmisstep.gate import compare
 from agentmisstep.llm import OpenAIChat
 from agentmisstep.report import chart, markdown
-from agentmisstep.runner import RunResult, load_results, run_one, run_suite
+from agentmisstep.runner import IncompleteSuite, RunResult, load_results, run_one, run_suite
 from agentmisstep.scenario import default_dir, load_scenarios
 from agentmisstep.verdict import Verdict
 
@@ -76,7 +76,12 @@ def run(
         finally:
             await chat.close()
 
-    typer.echo("\n" + markdown(asyncio.run(go())))
+    try:
+        results = asyncio.run(go())
+    except IncompleteSuite as e:
+        typer.secho(str(e), fg="red", err=True)
+        raise typer.Exit(2) from None
+    typer.echo("\n" + markdown(results))
 
 
 @app.command()

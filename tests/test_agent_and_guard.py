@@ -7,7 +7,7 @@ from agentmisstep.agent import run_agent
 from agentmisstep.demo import BlindRetrier, _call
 from agentmisstep.faults import Fault, FaultyTools
 from agentmisstep.llm import OpenAIChat, calls_in_text
-from agentmisstep.runner import load_results, run_one, run_suite
+from agentmisstep.runner import IncompleteSuite, load_results, run_one, run_suite
 from agentmisstep.scenario import default_dir, load_scenarios
 from agentmisstep.verdict import Claim, Verdict
 from agentmisstep.world import World
@@ -99,6 +99,19 @@ async def test_only_the_first_call_of_a_step_runs():
     tools = FaultyTools(World.from_orders(MUG.orders), Fault.OUTAGE, "issue_refund")
     out = await run_agent(Script(both, stop), MUG.request, tools)
     assert out.claim is Claim.NOT_DONE
+
+
+async def test_a_server_failure_loses_one_run_not_the_suite(tmp_path):
+    class Flaky(BlindRetrier):
+        async def chat(self, messages, tools):
+            if "A101" in messages[1]["content"]:
+                raise httpx.RemoteProtocolError("dropped")
+            return await super().chat(messages, tools)
+
+    out = tmp_path / "r.jsonl"
+    with pytest.raises(IncompleteSuite):
+        await run_suite(Flaky(), "s", [MUG, SCENARIOS["full_refund"]], [Fault.NONE], 1, out)
+    assert [r.scenario for r in load_results(out)] == ["partial_refund"]
 
 
 def test_tool_calls_written_as_plain_text_are_read():
