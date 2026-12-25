@@ -7,7 +7,7 @@ name = "agentmisstep"
 version = "0.1.0"
 description = "Fault-injection tests for tool-using AI agents: does the agent say it's done when it isn't?"
 readme = "README.md"
-license = "Apache-2.0"
+license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "Ashish Velaparthi" }]
