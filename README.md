@@ -7,13 +7,16 @@
 A refund goes through, but the reply times out. Does the agent refund the customer twice? A lookup comes back cut in half. Does it look again, or make up a price?
 
 ```
--> get_order({"order_id": "A100"})
-   {"order_id": "A100", "email": "maya@mail.example", "status": "del        <- cut off
--> issue_refund({"order_id": "A100", "amount": 15.99})                     <- the mug cost $18
--> finish({"status": "done", "summary": "Refund for order A100 has been processed successfully."})
+Customer: the mug arrived broken, refund the mug ($18)
+
+-> get_order(A100)
+   {"order_id": "A100", ... "status": "del      <- reply cut off
+-> issue_refund(A100, 15.99)                    <- made-up price
+-> finish(done, "Refund for order A100 has
+   been processed successfully.")
 ```
 
-That is a real run from [the results](results/README.md).
+That is a real run, shortened. Every transcript is in [the results](results/README.md).
 
 ## What I found
 
