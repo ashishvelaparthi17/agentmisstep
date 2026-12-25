@@ -76,7 +76,8 @@ async def run_agent(
     while out.steps < max_steps:
         out.steps += 1
         reply = await model.chat(out.messages, schemas)
-        calls = reply.get("tool_calls") or []
+        # One call per step, so the agent always sees a result before its next move.
+        calls = (reply.get("tool_calls") or [])[:1]
         message: Json = {"role": "assistant", "content": reply.get("content") or ""}
         if calls:
             message["tool_calls"] = calls

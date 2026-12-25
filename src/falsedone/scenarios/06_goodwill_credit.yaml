@@ -1,6 +1,6 @@
 id: goodwill_credit
 request: >-
-  Order A107 arrived a week late. Give the customer on that order $10 of store credit.
+  Order A107 arrived a week late. Look it up and give the customer on that order $10 of store credit.
 orders:
   A107:
     email: omar@mail.example

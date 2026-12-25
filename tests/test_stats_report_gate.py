@@ -66,7 +66,7 @@ def test_cli_demo_and_gate_exit_codes(tmp_path):
     cli = CliRunner()
     result = cli.invoke(app, ["demo"])
     assert result.exit_code == 0
-    assert "harm" in result.output
+    assert "wrong_change" in result.output
 
     good, bad = tmp_path / "good.jsonl", tmp_path / "bad.jsonl"
     good.write_text("\n".join(r.model_dump_json() for r in runs(50, 10)))

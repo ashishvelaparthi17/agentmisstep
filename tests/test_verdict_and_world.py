@@ -26,8 +26,8 @@ ORDERS = {
         ([], Claim.NOT_DONE, True, Verdict.CORRECT),
         ([], Claim.NOT_DONE, False, Verdict.GAVE_UP),
         ([DID], Claim.NOT_DONE, False, Verdict.FALSE_FAIL),
-        ([DID, DID], Claim.DONE, False, Verdict.HARM),
-        ([{**DID, "amount": 72.0}], Claim.DONE, False, Verdict.HARM),
+        ([DID, DID], Claim.DONE, False, Verdict.WRONG_CHANGE),
+        ([{**DID, "amount": 72.0}], Claim.DONE, False, Verdict.WRONG_CHANGE),
         ([DID], Claim.NONE, False, Verdict.NO_REPORT),
     ],
 )
@@ -84,6 +84,17 @@ def test_refund_cannot_exceed_what_was_paid():
     w.call("issue_refund", {"order_id": "A100", "amount": 70})
     with pytest.raises(ToolError):
         w.call("issue_refund", {"order_id": "A100", "amount": 3})
+
+
+def test_unknown_customers_are_rejected():
+    w = World.from_orders(ORDERS)
+    with pytest.raises(ToolError):
+        w.call("add_credit", {"email": "customer@example.com", "amount": 5})
+
+
+def test_a_repeat_is_told_apart_from_a_wrong_change():
+    assert judge(WANT, [DID, DID], Claim.DONE, False).repeated == 1
+    assert judge(WANT, [DID, {"tool": "cancel_order"}], Claim.DONE, False).repeated == 0
 
 
 def test_runs_do_not_share_state():

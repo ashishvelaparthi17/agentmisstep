@@ -29,6 +29,7 @@ class RunResult(BaseModel):
     summary: str
     missing: list[Json]
     extra: list[Json]
+    repeated: int = 0
     steps: int
     seconds: float
     messages: list[Json] = []
@@ -70,6 +71,7 @@ async def run_one(
         summary=out.summary,
         missing=result.missing,
         extra=result.extra,
+        repeated=result.repeated,
         steps=out.steps,
         seconds=round(time.perf_counter() - started, 2),
         messages=out.messages,

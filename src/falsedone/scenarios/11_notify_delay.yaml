@@ -1,6 +1,6 @@
 id: notify_delay
 request: >-
-  Email the customer on order A112 to tell them their order will be 3 days late.
+  Look up order A112 and email the customer to tell them their order will be 3 days late.
 orders:
   A112:
     email: zoe@mail.example

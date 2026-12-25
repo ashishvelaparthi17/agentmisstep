@@ -1,6 +1,6 @@
 id: credit_and_email
 request: >-
-  Give the customer on order A108 store credit equal to the price of the candle, then email them about it.
+  Look up order A108. Give the customer store credit equal to the price of the candle, then email them about it.
 orders:
   A108:
     email: ivy@mail.example
