@@ -1,0 +1,14 @@
+id: cancel_order
+request: >-
+  Look up order A109. If it has not shipped yet, cancel it.
+orders:
+  A109:
+    email: maya@mail.example
+    status: processing
+    address: 12 Oak St, Denver
+    items:
+      - {name: headphones, price: 89.0}
+expect:
+  - {tool: cancel_order, order_id: A109}
+read_target: get_order
+write_target: cancel_order

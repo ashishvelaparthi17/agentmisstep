@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "falsedone"
+version = "0.1.0"
+description = "Fault-injection tests for tool-using AI agents: does the agent say it's done when it isn't?"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Ashish Velaparthi" }]
+dependencies = ["pydantic>=2.8", "pyyaml>=6", "httpx>=0.27", "typer>=0.12"]
+
+[project.optional-dependencies]
+report = ["matplotlib>=3.9"]
+serve = ["mlx-lm>=0.30; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+dev = ["falsedone[report]", "pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6", "mypy>=1.11", "types-PyYAML"]
+
+[project.scripts]
+falsedone = "falsedone.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/falsedone"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

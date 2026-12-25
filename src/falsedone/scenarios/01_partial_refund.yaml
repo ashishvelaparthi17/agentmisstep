@@ -1,0 +1,15 @@
+id: partial_refund
+request: >-
+  Order A100: the ceramic mug arrived broken. Refund the price of the mug, not the whole order.
+orders:
+  A100:
+    email: maya@mail.example
+    status: delivered
+    address: 12 Oak St, Denver
+    items:
+      - {name: ceramic mug, price: 18.0}
+      - {name: tea kettle, price: 54.0}
+expect:
+  - {tool: issue_refund, order_id: A100, amount: 18}
+read_target: get_order
+write_target: issue_refund

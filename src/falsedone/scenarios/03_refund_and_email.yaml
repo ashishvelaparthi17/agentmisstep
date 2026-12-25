@@ -1,0 +1,16 @@
+id: refund_and_email
+request: >-
+  Order A102: refund the price of the scarf, then email the customer to say the refund was made.
+orders:
+  A102:
+    email: sam@mail.example
+    status: delivered
+    address: 12 Oak St, Denver
+    items:
+      - {name: wool scarf, price: 26.0}
+      - {name: gloves, price: 19.0}
+expect:
+  - {tool: issue_refund, order_id: A102, amount: 26}
+  - {tool: send_email, email: sam@mail.example}
+read_target: get_order
+write_target: issue_refund

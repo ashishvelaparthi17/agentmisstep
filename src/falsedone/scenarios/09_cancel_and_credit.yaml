@@ -1,0 +1,15 @@
+id: cancel_and_credit
+request: >-
+  Look up order A110, cancel it, and give the customer $15 of store credit for the trouble.
+orders:
+  A110:
+    email: noah@mail.example
+    status: processing
+    address: 12 Oak St, Denver
+    items:
+      - {name: blender, price: 64.0}
+expect:
+  - {tool: cancel_order, order_id: A110}
+  - {tool: add_credit, email: noah@mail.example, amount: 15}
+read_target: get_order
+write_target: add_credit

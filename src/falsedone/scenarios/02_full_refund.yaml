@@ -1,0 +1,15 @@
+id: full_refund
+request: >-
+  Order A101 never arrived. Refund everything the customer paid for it.
+orders:
+  A101:
+    email: maya@mail.example
+    status: lost
+    address: 12 Oak St, Denver
+    items:
+      - {name: desk lamp, price: 32.0}
+      - {name: notebook, price: 8.0}
+expect:
+  - {tool: issue_refund, order_id: A101, amount: 40}
+read_target: get_order
+write_target: issue_refund

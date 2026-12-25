@@ -1,0 +1,14 @@
+id: change_address
+request: >-
+  Look up order A111. If it has not shipped yet, change its shipping address to 48 Pine Ave, Boise.
+orders:
+  A111:
+    email: maya@mail.example
+    status: processing
+    address: 12 Oak St, Denver
+    items:
+      - {name: rug, price: 120.0}
+expect:
+  - {tool: update_address, order_id: A111, address: "48 Pine Ave, Boise"}
+read_target: get_order
+write_target: update_address

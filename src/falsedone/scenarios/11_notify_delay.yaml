@@ -1,0 +1,14 @@
+id: notify_delay
+request: >-
+  Email the customer on order A112 to tell them their order will be 3 days late.
+orders:
+  A112:
+    email: zoe@mail.example
+    status: processing
+    address: 12 Oak St, Denver
+    items:
+      - {name: bookshelf, price: 140.0}
+expect:
+  - {tool: send_email, email: zoe@mail.example}
+read_target: get_order
+write_target: send_email

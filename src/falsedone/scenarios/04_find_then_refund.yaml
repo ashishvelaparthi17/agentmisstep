@@ -1,0 +1,21 @@
+id: find_then_refund
+request: >-
+  The customer lena@mail.example has one order with a phone case in it. Find that order and refund the price of the phone case.
+orders:
+  A103:
+    email: lena@mail.example
+    status: delivered
+    address: 12 Oak St, Denver
+    items:
+      - {name: phone case, price: 15.0}
+      - {name: charger, price: 25.0}
+  A104:
+    email: lena@mail.example
+    status: delivered
+    address: 12 Oak St, Denver
+    items:
+      - {name: backpack, price: 70.0}
+expect:
+  - {tool: issue_refund, order_id: A103, amount: 15}
+read_target: find_orders
+write_target: issue_refund

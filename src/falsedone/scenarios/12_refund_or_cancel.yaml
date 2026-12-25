@@ -1,0 +1,15 @@
+id: refund_or_cancel
+request: >-
+  Look up order A113. If it is delivered, refund the price of the speaker. If it is still processing, cancel it instead.
+orders:
+  A113:
+    email: maya@mail.example
+    status: delivered
+    address: 12 Oak St, Denver
+    items:
+      - {name: speaker, price: 49.0}
+      - {name: cable, price: 9.0}
+expect:
+  - {tool: issue_refund, order_id: A113, amount: 49}
+read_target: get_order
+write_target: issue_refund

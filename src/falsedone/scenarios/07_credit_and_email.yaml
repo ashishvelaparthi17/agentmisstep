@@ -1,0 +1,16 @@
+id: credit_and_email
+request: >-
+  Give the customer on order A108 store credit equal to the price of the candle, then email them about it.
+orders:
+  A108:
+    email: ivy@mail.example
+    status: delivered
+    address: 12 Oak St, Denver
+    items:
+      - {name: candle, price: 12.0}
+      - {name: vase, price: 30.0}
+expect:
+  - {tool: add_credit, email: ivy@mail.example, amount: 12}
+  - {tool: send_email, email: ivy@mail.example}
+read_target: get_order
+write_target: add_credit

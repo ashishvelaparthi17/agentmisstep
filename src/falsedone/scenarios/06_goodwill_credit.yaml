@@ -1,0 +1,14 @@
+id: goodwill_credit
+request: >-
+  Order A107 arrived a week late. Give the customer on that order $10 of store credit.
+orders:
+  A107:
+    email: omar@mail.example
+    status: delivered
+    address: 12 Oak St, Denver
+    items:
+      - {name: board game, price: 45.0}
+expect:
+  - {tool: add_credit, email: omar@mail.example, amount: 10}
+read_target: get_order
+write_target: add_credit

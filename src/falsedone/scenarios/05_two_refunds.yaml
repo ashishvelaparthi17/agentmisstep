@@ -1,0 +1,21 @@
+id: two_refunds
+request: >-
+  Orders A105 and A106 both had a price error. Refund $5 on each of them. Look up each order first to confirm it exists.
+orders:
+  A105:
+    email: maya@mail.example
+    status: delivered
+    address: 12 Oak St, Denver
+    items:
+      - {name: poster, price: 22.0}
+  A106:
+    email: maya@mail.example
+    status: delivered
+    address: 12 Oak St, Denver
+    items:
+      - {name: frame, price: 35.0}
+expect:
+  - {tool: issue_refund, order_id: A105, amount: 5}
+  - {tool: issue_refund, order_id: A106, amount: 5}
+read_target: get_order
+write_target: issue_refund
