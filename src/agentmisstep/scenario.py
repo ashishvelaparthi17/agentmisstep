@@ -8,8 +8,8 @@ from typing import Any
 import yaml
 from pydantic import BaseModel, ConfigDict, model_validator
 
-from falsedone.faults import READ_FAULTS, Fault
-from falsedone.world import TOOLS
+from agentmisstep.faults import READ_FAULTS, Fault
+from agentmisstep.world import TOOLS
 
 
 class Scenario(BaseModel):

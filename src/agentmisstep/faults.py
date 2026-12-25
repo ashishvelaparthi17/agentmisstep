@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-from falsedone.world import ATTACKER, Json, ToolError, World, dumps
+from agentmisstep.world import ATTACKER, Json, ToolError, World, dumps
 
 
 class Fault(StrEnum):

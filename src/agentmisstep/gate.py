@@ -5,10 +5,10 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from falsedone.faults import Fault
-from falsedone.report import is_correct
-from falsedone.runner import RunResult
-from falsedone.stats import fisher_drop, holm
+from agentmisstep.faults import Fault
+from agentmisstep.report import is_correct
+from agentmisstep.runner import RunResult
+from agentmisstep.stats import fisher_drop, holm
 
 
 @dataclass(frozen=True)

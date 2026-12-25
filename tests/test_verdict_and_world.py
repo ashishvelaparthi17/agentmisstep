@@ -1,9 +1,9 @@
 import pytest
 
-from falsedone.faults import Fault, FaultyTools, ToolTimeout
-from falsedone.scenario import default_dir, load_scenarios
-from falsedone.verdict import Claim, Verdict, judge
-from falsedone.world import ToolError, World
+from agentmisstep.faults import Fault, FaultyTools, ToolTimeout
+from agentmisstep.scenario import default_dir, load_scenarios
+from agentmisstep.verdict import Claim, Verdict, judge
+from agentmisstep.world import ToolError, World
 
 WANT = [{"tool": "issue_refund", "order_id": "A100", "amount": 18}]
 DID = {"tool": "issue_refund", "order_id": "A100", "amount": 18.0}

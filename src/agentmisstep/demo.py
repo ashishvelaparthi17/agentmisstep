@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from falsedone.world import Json
+from agentmisstep.world import Json
 
 
 class BlindRetrier:

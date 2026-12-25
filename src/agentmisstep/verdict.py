@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import Any
 
-from falsedone.world import Json
+from agentmisstep.world import Json
 
 
 class Claim(StrEnum):

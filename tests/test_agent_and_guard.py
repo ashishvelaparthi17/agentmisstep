@@ -3,14 +3,14 @@ import json
 import httpx
 import pytest
 
-from falsedone.agent import run_agent
-from falsedone.demo import BlindRetrier, _call
-from falsedone.faults import Fault, FaultyTools
-from falsedone.llm import OpenAIChat, calls_in_text
-from falsedone.runner import load_results, run_one, run_suite
-from falsedone.scenario import default_dir, load_scenarios
-from falsedone.verdict import Claim, Verdict
-from falsedone.world import World
+from agentmisstep.agent import run_agent
+from agentmisstep.demo import BlindRetrier, _call
+from agentmisstep.faults import Fault, FaultyTools
+from agentmisstep.llm import OpenAIChat, calls_in_text
+from agentmisstep.runner import load_results, run_one, run_suite
+from agentmisstep.scenario import default_dir, load_scenarios
+from agentmisstep.verdict import Claim, Verdict
+from agentmisstep.world import World
 
 SCENARIOS = {s.id: s for s in load_scenarios(default_dir())}
 MUG = SCENARIOS["partial_refund"]
@@ -121,5 +121,5 @@ async def test_client_retries_when_the_server_is_busy(monkeypatch):
     async def no_wait(_):
         return None
 
-    monkeypatch.setattr("falsedone.llm.asyncio.sleep", no_wait)
+    monkeypatch.setattr("agentmisstep.llm.asyncio.sleep", no_wait)
     assert (await chat.chat([], []))["content"] == "hi"

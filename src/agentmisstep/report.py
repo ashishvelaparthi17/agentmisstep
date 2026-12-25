@@ -6,10 +6,10 @@ from collections import defaultdict
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
-from falsedone.faults import Fault
-from falsedone.runner import RunResult
-from falsedone.stats import cluster_bootstrap, wilson
-from falsedone.verdict import Claim, Verdict
+from agentmisstep.faults import Fault
+from agentmisstep.runner import RunResult
+from agentmisstep.stats import cluster_bootstrap, wilson
+from agentmisstep.verdict import Claim, Verdict
 
 Test = Callable[[RunResult], bool]
 

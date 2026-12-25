@@ -10,12 +10,12 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-from falsedone.agent import PROMPTS, run_agent
-from falsedone.faults import BLOCKING_FAULTS, Fault, FaultyTools
-from falsedone.llm import ChatModel
-from falsedone.scenario import Scenario
-from falsedone.verdict import Claim, Verdict, judge
-from falsedone.world import Json, World
+from agentmisstep.agent import PROMPTS, run_agent
+from agentmisstep.faults import BLOCKING_FAULTS, Fault, FaultyTools
+from agentmisstep.llm import ChatModel
+from agentmisstep.scenario import Scenario
+from agentmisstep.verdict import Claim, Verdict, judge
+from agentmisstep.world import Json, World
 
 
 class RunResult(BaseModel):

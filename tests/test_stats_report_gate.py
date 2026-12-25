@@ -1,13 +1,13 @@
 import pytest
 from typer.testing import CliRunner
 
-from falsedone.cli import app
-from falsedone.faults import Fault
-from falsedone.gate import compare
-from falsedone.report import is_correct, markdown, rate
-from falsedone.runner import RunResult
-from falsedone.stats import cluster_bootstrap, fisher_drop, holm, wilson
-from falsedone.verdict import Claim, Verdict
+from agentmisstep.cli import app
+from agentmisstep.faults import Fault
+from agentmisstep.gate import compare
+from agentmisstep.report import is_correct, markdown, rate
+from agentmisstep.runner import RunResult
+from agentmisstep.stats import cluster_bootstrap, fisher_drop, holm, wilson
+from agentmisstep.verdict import Claim, Verdict
 
 
 def runs(good: int, bad: int, fault=Fault.OUTAGE, fired=True, scenarios=4):

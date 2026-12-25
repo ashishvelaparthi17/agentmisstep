@@ -1,4 +1,4 @@
-name: falsedone
+name: agentmisstep
 description: Fail a pull request when a tool-using agent got significantly worse at handling faults.
 inputs:
   model:
@@ -26,14 +26,14 @@ runs:
       run: pip install "$GITHUB_ACTION_PATH"
     - shell: bash
       env:
-        FALSEDONE_API_KEY: ${{ inputs.api-key }}
+        AGENTMISSTEP_API_KEY: ${{ inputs.api-key }}
         MODEL: ${{ inputs.model }}
         BASE_URL: ${{ inputs.base-url }}
         BASELINE: ${{ inputs.baseline }}
         PROMPT: ${{ inputs.prompt }}
         TRIALS: ${{ inputs.trials }}
       run: |
-        falsedone run --system pr --model "$MODEL" --base-url "$BASE_URL" \
+        agentmisstep run --system pr --model "$MODEL" --base-url "$BASE_URL" \
           --prompt "$PROMPT" --trials "$TRIALS" --out "$RUNNER_TEMP/pr.jsonl"
-        falsedone gate "$BASELINE" "$RUNNER_TEMP/pr.jsonl" | tee -a "$GITHUB_STEP_SUMMARY"
+        agentmisstep gate "$BASELINE" "$RUNNER_TEMP/pr.jsonl" | tee -a "$GITHUB_STEP_SUMMARY"
         exit "${PIPESTATUS[0]}"

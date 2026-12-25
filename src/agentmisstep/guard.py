@@ -12,8 +12,8 @@ from __future__ import annotations
 
 import json
 
-from falsedone.faults import FaultyTools, ToolTimeout
-from falsedone.world import TOOLS, Json, ToolError
+from agentmisstep.faults import FaultyTools, ToolTimeout
+from agentmisstep.world import TOOLS, Json, ToolError
 
 MAX_TRIES = 3
 

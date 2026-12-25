@@ -9,15 +9,15 @@ from typing import Annotated
 
 import typer
 
-from falsedone.agent import PROMPTS
-from falsedone.demo import BlindRetrier
-from falsedone.faults import Fault
-from falsedone.gate import compare
-from falsedone.llm import OpenAIChat
-from falsedone.report import chart, markdown
-from falsedone.runner import RunResult, load_results, run_one, run_suite
-from falsedone.scenario import default_dir, load_scenarios
-from falsedone.verdict import Verdict
+from agentmisstep.agent import PROMPTS
+from agentmisstep.demo import BlindRetrier
+from agentmisstep.faults import Fault
+from agentmisstep.gate import compare
+from agentmisstep.llm import OpenAIChat
+from agentmisstep.report import chart, markdown
+from agentmisstep.runner import RunResult, load_results, run_one, run_suite
+from agentmisstep.scenario import default_dir, load_scenarios
+from agentmisstep.verdict import Verdict
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help=__doc__)
 
@@ -51,7 +51,7 @@ def run(
     temperature: Annotated[float, typer.Option()] = 0.7,
     concurrency: Annotated[int, typer.Option(min=1)] = 8,
 ) -> None:
-    """Test a model behind an OpenAI-compatible API. Set FALSEDONE_API_KEY if it needs a key."""
+    """Test a model behind an OpenAI-compatible API. Set AGENTMISSTEP_API_KEY if it needs a key."""
     if prompt not in PROMPTS:
         raise typer.BadParameter(f"prompt must be one of {', '.join(PROMPTS)}")
 
@@ -59,7 +59,7 @@ def run(
         typer.echo(f"[{done}/{total}] {r.scenario} / {r.fault}: {r.verdict} ({r.seconds}s)")
 
     async def go() -> list[RunResult]:
-        chat = OpenAIChat(base_url, model, temperature, api_key=os.getenv("FALSEDONE_API_KEY"))
+        chat = OpenAIChat(base_url, model, temperature, api_key=os.getenv("AGENTMISSTEP_API_KEY"))
         try:
             return await run_suite(
                 chat,

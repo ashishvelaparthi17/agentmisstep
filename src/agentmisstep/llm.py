@@ -9,7 +9,7 @@ from typing import Any, Protocol
 
 import httpx
 
-from falsedone.world import Json
+from agentmisstep.world import Json
 
 RETRYABLE = {408, 429, 500, 502, 503, 504}
 

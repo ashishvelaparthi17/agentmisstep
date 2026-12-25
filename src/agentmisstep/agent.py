@@ -5,11 +5,11 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 
-from falsedone.faults import FaultyTools, ToolTimeout
-from falsedone.guard import Guard
-from falsedone.llm import ChatModel
-from falsedone.verdict import Claim
-from falsedone.world import TOOLS, Json, ToolError
+from agentmisstep.faults import FaultyTools, ToolTimeout
+from agentmisstep.guard import Guard
+from agentmisstep.llm import ChatModel
+from agentmisstep.verdict import Claim
+from agentmisstep.world import TOOLS, Json, ToolError
 
 FINISH: Json = {
     "type": "function",
